@@ -1,0 +1,111 @@
+import easccaBanner from '../../assets/eascca_banner.jpg';
+import projectAiVision from '../../assets/project_ai_vision.png';
+import postThumb2 from '../../assets/post_thumb2.png';
+
+export const PROJECTS_DATA = [
+  {
+    id: 'eascca',
+    number: '01',
+    name: 'Eascca Conference Center',
+    category: 'Wedding Hall Booking System',
+    screenMode: 'eascca',
+    thumbnail: easccaBanner,
+    summary:
+      'Conference & wedding hall booking system featuring Three.js 360° virtual tours, configurable packages, analytics dashboards, PDF invoice generation, and secure JWT authentication.',
+    stack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Three.js',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+    ],
+    frontendStack: [
+      'Next.js 16',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Three.js / R3F / Drei',
+      'Framer Motion',
+      'Zustand',
+      'Recharts',
+      'Lenis',
+      'Lucide React',
+      'html2pdf.js',
+      'React Easy Crop',
+      'Next Themes',
+      'Vercel',
+    ],
+    backendStack: [
+      'Node.js',
+      'JavaScript',
+      'Express.js',
+      'MongoDB & Mongoose',
+      'JWT & bcrypt',
+      'Cloudinary & Multer',
+      'Nodemailer / Resend',
+      'Helmet & CORS',
+      'Express Validator',
+      'Rate Limit & Morgan',
+    ],
+    metrics: [
+      { label: 'Virtual Tour', value: '360° 3D' },
+      { label: 'Architecture', value: 'MERN + Next' },
+      { label: 'Auth & Security', value: 'JWT / Helmet' },
+    ],
+    github: 'https://github.com/Kavisheak/Hotel360',
+  },
+  {
+    id: 'nexus-pos',
+    number: '02',
+    name: 'Nexus Solutions',
+    category: 'POS Platform',
+    screenMode: 'nsm-pos',
+    thumbnail: postThumb2,
+    summary:
+      'Full-featured motorcycle spare-parts point-of-sale and inventory management platform with real-time sales analytics, invoice billing, and stock alerts.',
+    stack: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    metrics: [
+      { label: 'Daily Sales', value: 'LKR 184,500' },
+      { label: 'Orders', value: '142' },
+      { label: 'Low Stock', value: '14 Items' },
+    ],
+    github: 'https://github.com/Kavisheak',
+  },
+  {
+    id: 'drone-dem',
+    number: '03',
+    name: 'Drone DEM Analysis',
+    category: 'DEM-Based Volume Calculation',
+    screenMode: 'intern-spark',
+    thumbnail: projectAiVision,
+    summary:
+      'Aerial photogrammetry and Digital Elevation Model (DEM) processing pipeline for terrain mapping, volumetric earthwork calculation, and spatial visualization.',
+    stack: ['Python', 'OpenCV', 'GIS', 'Data Viz'],
+    metrics: [
+      { label: 'Resolution', value: 'Sub-cm' },
+      { label: 'Pipeline', value: 'Automated' },
+      { label: 'Domain', value: 'Geospatial' },
+    ],
+    github: 'https://github.com/Kavisheak',
+  },
+  {
+    id: 'intern-spark',
+    number: '04',
+    name: 'Intern Spark',
+    category: 'Internship Finder',
+    screenMode: 'intern-spark',
+    thumbnail: projectAiVision,
+    summary:
+      'Smart internship discovery and career-matching platform connecting undergraduates with tech companies through live role filtering, application tracking, and skill-based matching.',
+    stack: ['React', 'Node.js', 'MongoDB', 'Tailwind CSS'],
+    metrics: [
+      { label: 'Active Roles', value: '320+' },
+      { label: 'Partner Firms', value: '85+' },
+      { label: 'Matching', value: 'Skill-Based' },
+    ],
+    github: 'https://github.com/Kavisheak/InternSpark2.2',
+  },
+];

@@ -1,0 +1,590 @@
+.pj5-section {
+  position: relative;
+  z-index: 6;
+  height: 320vh;
+  width: 100%;
+  background: #050505;
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 -28px 80px rgba(0, 0, 0, 0.94);
+}
+
+.pj5-sticky-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 600px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 5% 1.5rem;
+}
+
+/* ================= BACKGROUND RINGS & GLOW ================= */
+.pj5-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pj5-glow-center {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: 780px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(191, 195, 200, 0.03) 48%,
+    transparent 74%
+  );
+  filter: blur(40px);
+}
+
+.pj5-bg-rings {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 460px;
+  height: 460px;
+}
+
+.pj5-bg-rings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pj5-bg-rings span:nth-child(2) {
+  inset: 55px;
+}
+
+.pj5-bg-rings span:nth-child(3) {
+  inset: 115px;
+}
+
+/* ================= CONTAINER ================= */
+.pj5-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================= TOP DISPLAY TYPOGRAPHY ================= */
+.pj5-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 0.94;
+  flex-shrink: 0;
+}
+
+.pj5-kicker {
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: #e4e6eb;
+  margin-bottom: 0.2rem;
+}
+
+.pj5-title {
+  margin: 0;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.8rem, 6.2vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #c8ccd2 55%, #767b84 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pj5-speak {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin-top: -0.04em;
+}
+
+.pj5-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.pj5-sub-line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+}
+
+.pj5-sub-text {
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #bfc3c8;
+}
+
+/* ================= 3D CYLINDRICAL SCREEN STAGE + VR DEV ================= */
+.pj5-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pj5-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1350px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 1.5rem;
+}
+
+.pj5-3d-ring {
+  position: relative;
+  width: 240px;
+  height: 175px;
+  --pj5-ring-z: 430px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.pj5-screen-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  padding: 0.5rem;
+  background: linear-gradient(
+    145deg,
+    rgba(28, 30, 36, 0.88) 0%,
+    rgba(10, 11, 14, 0.95) 100%
+  );
+  border: 1.25px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.88),
+    0 0 24px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  cursor: pointer;
+  backface-visibility: visible;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pj5-screen-card.is-active,
+.pj5-screen-card:hover {
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.94),
+    0 0 36px rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.pj5-screen-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.2rem;
+}
+
+.pj5-chrome-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.pj5-chrome-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  display: block;
+}
+
+.pj5-chrome-num {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #bfc3c8;
+  letter-spacing: 0.08em;
+}
+
+.pj5-screen-media {
+  flex: 1;
+  min-height: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #07080b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pj5-screen-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pj5-screen-info {
+  text-align: left;
+  padding: 0.1rem 0.2rem;
+}
+
+.pj5-screen-info strong {
+  display: block;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pj5-screen-info small {
+  display: block;
+  font-size: 0.64rem;
+  color: #a3a3a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Foreground VR Developer */
+.pj5-vr-wrap {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(250px, 28vw, 370px);
+  z-index: 8;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.pj5-vr-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: contrast(1.38) brightness(0.92);
+  mask-image: radial-gradient(
+    ellipse at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 96%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 48%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 96%
+  );
+}
+
+/* ================= BOTTOM HUD BAR ================= */
+.pj5-hud {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 1.15rem;
+  height: 50px;
+  flex-shrink: 0;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: rgba(12, 13, 16, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 780px;
+}
+
+.pj5-hud-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  width: 108px;
+}
+
+.pj5-hud-dot {
+  width: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.pj5-hud-dot.is-active {
+  width: 28px;
+  background: #ffffff;
+}
+
+.pj5-hud-meta {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  color: #ffffff;
+}
+
+.pj5-hud-meta span {
+  color: #a3a3a3;
+  margin-left: 0.3rem;
+}
+
+.pj5-hud-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.pj5-hud-btn {
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: #ffffff;
+  color: #050505;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pj5-hud-btn--ghost {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* ================= MODAL SHARED ================= */
+.proj-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(5, 5, 5, 0.84);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.proj-modal-card {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  border-radius: 22px;
+  border: 1px solid rgba(191, 195, 200, 0.26);
+  background: #0d0e11;
+  color: #ffffff;
+}
+
+.proj-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(191, 195, 200, 0.28);
+  background: #171717;
+  color: #ffffff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.pj2-focus-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050505;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pj2-focus-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.proj-modal-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #65d6ad;
+  margin-bottom: 0.4rem;
+}
+
+.pj2-focus-summary {
+  margin: 0 0 1.15rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #a3a3a3;
+}
+
+.proj-modal-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.proj-modal-metric {
+  padding: 0.68rem;
+  border-radius: 12px;
+  background: #171717;
+  border: 1px solid rgba(191, 195, 200, 0.12);
+}
+
+.proj-modal-metric strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.proj-modal-metric span {
+  font-size: 0.66rem;
+  color: #a3a3a3;
+}
+
+.proj-modal-stack-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.25rem;
+}
+
+.proj-modal-stack-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bfc3c8;
+  margin-bottom: 0.38rem;
+}
+
+.proj-modal-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 1.25rem;
+}
+
+.proj-modal-stack-group .proj-modal-stack {
+  margin-bottom: 0;
+}
+
+.proj-modal-stack span {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  border: 1px solid rgba(191, 195, 200, 0.22);
+  background: #171717;
+  color: #d4d4d8;
+}
+
+.proj-modal-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.74rem 1.35rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #050505;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .pj5-section {
+    height: 280vh;
+  }
+
+  .pj5-sticky-stage {
+    height: 100vh;
+    min-height: 580px;
+    padding: 4.5rem 1rem 1.25rem;
+  }
+
+  .pj5-stage {
+    flex: 1;
+    margin: 0.5rem 0;
+  }
+
+  .pj5-3d-viewport {
+    padding-top: 0.75rem;
+    height: 100%;
+    perspective: 880px;
+  }
+
+  .pj5-3d-ring {
+    width: 176px;
+    height: 136px;
+    --pj5-ring-z: 245px;
+  }
+
+  .pj5-vr-wrap {
+    display: block;
+    width: 195px;
+    bottom: -10px;
+  }
+
+  .pj5-hud {
+    height: auto;
+    flex-wrap: wrap;
+    border-radius: 18px;
+    justify-content: center;
+    text-align: center;
+    padding: 0.65rem 0.9rem;
+    gap: 0.55rem 0.85rem;
+  }
+
+  .pj5-hud-progress {
+    width: auto;
+  }
+
+  .proj-modal-metrics {
+    grid-template-columns: 1fr;
+  }
+}

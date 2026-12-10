@@ -1,0 +1,448 @@
+.ab3-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  z-index: 2;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* Soft diagonal spotlight beam from top-left (~35% viewport wide) */
+.ab3-spotlight {
+  position: absolute;
+  top: -12%;
+  left: -8%;
+  width: 38vw;
+  height: 92vh;
+  background: linear-gradient(115deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.03) 36%,
+      transparent 55%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ab3-content-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  transform: translateZ(0);
+}
+
+/* ================= LEFT COLUMN ================= */
+.ab3-left {
+  position: absolute;
+  left: 16%;
+  top: 44%;
+  transform: translateY(-50%);
+  width: 40%;
+  text-align: left;
+}
+
+.ab3-eyebrow {
+  margin: 0 0 1.25rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  color: #b8b8b8;
+}
+
+.ab3-statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.65vw, 38px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ab3-w {
+  color: #ffffff;
+}
+
+.ab3-s1 {
+  color: #cfcfcf;
+}
+
+.ab3-s2 {
+  color: #e6e6e6;
+}
+
+.ab3-s3 {
+  color: #bdbdbd;
+}
+
+.ab3-s4 {
+  color: #8f8f8f;
+}
+
+.ab3-tagline {
+  margin: 48px 0 0 0;
+  max-width: 360px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #a6a6a6;
+}
+
+/* ================= RIGHT TIMELINE (x ≈ 64%) ================= */
+.ab3-timeline-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ab3-timeline-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ab3-vline,
+.ab3-vline-glow {
+  position: absolute;
+  left: 64%;
+  top: 22%;
+  height: 60%;
+  width: 1px;
+  transform-origin: top center;
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.55) 50%,
+      transparent 100%);
+}
+
+.ab3-vline-glow {
+  width: 3px;
+  margin-left: -1px;
+  filter: blur(4px);
+  opacity: 0.5;
+}
+
+/* Faint 4-point star glint at y ≈ 22% */
+.ab3-star-glint {
+  position: absolute;
+  left: 64%;
+  top: 22%;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.ab3-star-h,
+.ab3-star-v {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+}
+
+.ab3-star-h {
+  width: 24px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.ab3-star-v {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, transparent, #ffffff, transparent);
+  transform: translate(-50%, -50%);
+}
+
+/* Traveling glowing orb */
+.ab3-orb {
+  position: absolute;
+  left: 64%;
+  top: 34%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.ab3-orb-core {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 12px #ffffff;
+}
+
+.ab3-orb-halo {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 255, 255, 0.65) 0%,
+      transparent 70%);
+  filter: blur(4px);
+}
+
+.ab3-orb-flare-h,
+.ab3-orb-flare-v {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: #ffffff;
+  opacity: 0.75;
+}
+
+.ab3-orb-flare-h {
+  width: 28px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.ab3-orb-flare-v {
+  width: 1px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+}
+
+/* Milestone Nodes & Labels */
+.ab3-node {
+  position: absolute;
+  left: 64%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  pointer-events: auto;
+}
+
+.ab3-node-dot {
+  width: 10px;
+  height: 10px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.4;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.35);
+  transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+  flex-shrink: 0;
+}
+
+.ab3-node-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: #6f6f6f;
+  white-space: nowrap;
+  transform: translateX(6px);
+  transition: color 0.35s ease, transform 0.35s ease;
+}
+
+.ab3-node.is-lit .ab3-node-dot {
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+}
+
+.ab3-node.is-lit .ab3-node-label {
+  color: #ffffff;
+  transform: translateX(0);
+}
+
+.ab3-node:hover .ab3-node-dot {
+  transform: scale(1.25);
+}
+
+.ab3-node:hover .ab3-node-label {
+  color: #ffffff;
+}
+
+/* ================= WHIP-PAN SECTION TRANSITION ================= */
+.st-whip-layer {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  z-index: 6;
+}
+
+.st-whip-streak {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(0);
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.5) 28%,
+      #ffffff 78%,
+      #ffffff 100%);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.8);
+}
+
+.st-whip-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.st-whip-dot {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+}
+
+/* ================= BOTTOM GHOST STRIPS (SKILLS FORESHADOW) ================= */
+.ab3-ghost-strips {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ab3-ghost {
+  position: absolute;
+  bottom: -6px;
+  height: 100%;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 6px,
+      transparent 6px,
+      transparent 14px);
+}
+
+.ab3-ghost--left {
+  left: 16%;
+  width: 34%;
+}
+
+.ab3-ghost--right {
+  left: 52%;
+  width: 33%;
+}
+
+.ab3-floor-hint {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= TABLET (768px - 1199px) ================= */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .ab3-left {
+    left: 7%;
+    width: 48%;
+  }
+
+  .ab3-eyebrow {
+    font-size: 22px;
+  }
+
+  .ab3-statement {
+    font-size: 30px;
+  }
+
+  .ab3-vline,
+  .ab3-vline-glow,
+  .ab3-star-glint,
+  .ab3-orb,
+  .ab3-node {
+    left: 66%;
+  }
+}
+
+/* ================= MOBILE (<768px) ================= */
+@media (max-width: 767px) {
+  .ab3-section {
+    height: auto;
+    min-height: auto;
+    margin-top: 0;
+    padding: 4.5rem 24px 3.75rem;
+  }
+
+  .ab3-spotlight {
+    width: 75vw;
+    height: 45vh;
+  }
+
+  .ab3-content-group {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .ab3-left {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  .ab3-statement {
+    font-size: 26px;
+    line-height: 1.45;
+  }
+
+  .ab3-tagline {
+    margin-top: 24px;
+  }
+
+  .ab3-timeline-layer {
+    position: relative;
+    inset: auto;
+    height: auto;
+  }
+
+  .ab3-timeline-inner {
+    position: relative;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .ab3-vline,
+  .ab3-vline-glow {
+    left: 24px;
+    top: 8px;
+    bottom: 8px;
+    height: auto;
+  }
+
+  .ab3-star-glint,
+  .ab3-orb,
+  .ab3-ghost-strips,
+  .st-whip-layer {
+    display: none;
+  }
+
+  .ab3-node {
+    position: relative;
+    left: auto;
+    top: auto !important;
+    transform: none;
+  }
+
+  .ab3-node-label {
+    font-size: 14px;
+    white-space: normal;
+  }
+}

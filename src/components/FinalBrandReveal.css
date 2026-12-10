@@ -1,0 +1,101 @@
+.fbr-section {
+  position: relative;
+  width: 100%;
+  background: #050505;
+  color: #ffffff;
+  padding: 4.5rem 5% 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fbr-sweep {
+  width: min(520px, 80%);
+  height: 1px;
+  margin-bottom: 3rem;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.75) 50%,
+      transparent 100%);
+  transform-origin: center;
+}
+
+.fbr-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fbr-name {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #ffffff 0%, #bfc3c8 60%, #737780 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fbr-role {
+  margin: 0 0 1.25rem 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: #a6a6a6;
+}
+
+.fbr-tagline {
+  margin: 0 0 1.75rem 0;
+  font-size: 1rem;
+  color: #e4e6eb;
+  font-weight: 400;
+}
+
+.fbr-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.fbr-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #e4e6eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.fbr-social:hover {
+  transform: translateY(-3px);
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.fbr-logo {
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  background: linear-gradient(145deg, #ffffff 0%, #bfc3c8 60%, #71757c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: opacity 0.25s ease;
+}
+
+.fbr-logo:hover {
+  opacity: 0.82;
+}
