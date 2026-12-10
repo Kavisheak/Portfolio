@@ -292,18 +292,18 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: contrast(1.38) brightness(0.92);
+  filter: contrast(1.62) brightness(0.84);
   mask-image: radial-gradient(
-    ellipse at 50% 48%,
-    #000 54%,
-    rgba(0, 0, 0, 0.65) 74%,
-    transparent 96%
+    ellipse at 50% 46%,
+    #000 40%,
+    rgba(0, 0, 0, 0.45) 60%,
+    transparent 80%
   );
   -webkit-mask-image: radial-gradient(
-    ellipse at 50% 48%,
-    #000 54%,
-    rgba(0, 0, 0, 0.65) 74%,
-    transparent 96%
+    ellipse at 50% 46%,
+    #000 40%,
+    rgba(0, 0, 0, 0.45) 60%,
+    transparent 80%
   );
 }
 
@@ -544,7 +544,12 @@
   .pj5-sticky-stage {
     height: 100vh;
     min-height: 580px;
-    padding: 4.5rem 1rem 1.25rem;
+    padding: 5.85rem 1rem 1.25rem;
+    background: #050505;
+  }
+
+  .pj5-glow-center {
+    display: none;
   }
 
   .pj5-stage {
@@ -568,6 +573,7 @@
     display: block;
     width: 195px;
     bottom: -10px;
+    mix-blend-mode: lighten;
   }
 
   .pj5-hud {
