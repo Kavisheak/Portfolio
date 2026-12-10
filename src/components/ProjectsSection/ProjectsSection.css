@@ -554,25 +554,28 @@
 
   .pj5-stage {
     flex: 1;
-    margin: 0.5rem 0;
+    width: 100%;
+    max-height: 350px;
+    margin: auto 0;
   }
 
   .pj5-3d-viewport {
-    padding-top: 0.75rem;
+    padding-top: 1.15rem;
     height: 100%;
     perspective: 880px;
+    align-items: flex-start;
   }
 
   .pj5-3d-ring {
-    width: 176px;
-    height: 136px;
-    --pj5-ring-z: 245px;
+    width: 174px;
+    height: 132px;
+    --pj5-ring-z: 240px;
   }
 
   .pj5-vr-wrap {
     display: block;
-    width: 195px;
-    bottom: -10px;
+    width: 225px;
+    bottom: -14px;
     mix-blend-mode: lighten;
   }
 
