@@ -168,6 +168,8 @@ function AboutSection() {
   const dividerRef = useRef(null);
   const bgRef = useRef(null);
   const mottoRef = useRef(null);
+  const mobileSliceLeftRef = useRef(null);
+  const mobileSliceRightRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -187,6 +189,7 @@ function AboutSection() {
       const splitPct = progress * 105;
       const contentShift = progress * 55;
       const fadeOut = Math.max(0, 1 - progress * 1.35);
+      const isMobile = window.innerWidth <= 860;
 
       if (leftHalfRef.current) {
         leftHalfRef.current.style.transform = `translate3d(${-splitPct}%, 0, 0)`;
@@ -194,17 +197,30 @@ function AboutSection() {
       if (rightHalfRef.current) {
         rightHalfRef.current.style.transform = `translate3d(${splitPct}%, 0, 0)`;
       }
-      if (leftColRef.current) {
-        leftColRef.current.style.transform = `translate3d(${-contentShift}%, 0, 0)`;
-        leftColRef.current.style.opacity = String(fadeOut);
-      }
-      if (rightColRef.current) {
-        rightColRef.current.style.transform = `translate3d(${contentShift}%, 0, 0)`;
-        rightColRef.current.style.opacity = String(fadeOut);
-      }
-      if (mottoRef.current) {
-        mottoRef.current.style.transform = `translate3d(${contentShift}%, 0, 0)`;
-        mottoRef.current.style.opacity = String(fadeOut);
+
+      if (isMobile) {
+        // Slice mobile texts & cards straight down the 50% center line with the curtains
+        if (mobileSliceLeftRef.current) {
+          mobileSliceLeftRef.current.style.transform = `translate3d(${-splitPct}%, 0, 0)`;
+          mobileSliceLeftRef.current.style.opacity = String(fadeOut);
+        }
+        if (mobileSliceRightRef.current) {
+          mobileSliceRightRef.current.style.transform = `translate3d(${splitPct}%, 0, 0)`;
+          mobileSliceRightRef.current.style.opacity = String(fadeOut);
+        }
+      } else {
+        if (leftColRef.current) {
+          leftColRef.current.style.transform = `translate3d(${-contentShift}%, 0, 0)`;
+          leftColRef.current.style.opacity = String(fadeOut);
+        }
+        if (rightColRef.current) {
+          rightColRef.current.style.transform = `translate3d(${contentShift}%, 0, 0)`;
+          rightColRef.current.style.opacity = String(fadeOut);
+        }
+        if (mottoRef.current) {
+          mottoRef.current.style.transform = `translate3d(${contentShift}%, 0, 0)`;
+          mottoRef.current.style.opacity = String(fadeOut);
+        }
       }
       if (dividerRef.current) {
         dividerRef.current.style.opacity = String(Math.max(0, 1 - progress * 2.4));
@@ -390,27 +406,108 @@ function AboutSection() {
         </svg>
       </div>
 
+      {/* Mobile-only 50/50 text-slicing curtain layers */}
+      <div className="ab-m-slice-wrap">
+        <div ref={mobileSliceLeftRef} className="ab-m-slice ab-m-slice--left">
+          <div className="ab-left ab-left--mobile">
+            <div className="ab-pill">
+              <span className="ab-pill-dot" />
+              <span>About Me</span>
+            </div>
+            <h2 className="ab-heading">
+              Hi, I&rsquo;m
+              <br />
+              <span className="ab-heading-silver">Kavisheak</span>
+            </h2>
+            <p className="ab-role">Undergraduate in Computer Science</p>
+            <div className="ab-role-line" />
+            <p className="ab-bio">
+              I&rsquo;m a Computer Science undergraduate at Uva Wellassa
+              University, passionate about software development, problem-solving
+              and exploring emerging technologies. I enjoy transforming ideas
+              into practical digital solutions through creativity and continuous
+              learning.
+            </p>
+            <div className="ab-traits">
+              {TRAITS.map((trait) => (
+                <div key={trait.id} className="ab-trait-card">
+                  <span className="ab-trait-icon" aria-hidden="true">
+                    {trait.icon}
+                  </span>
+                  <span className="ab-trait-label">
+                    {trait.line1}
+                    <br />
+                    {trait.line2}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          ref={mobileSliceRightRef}
+          className="ab-m-slice ab-m-slice--right"
+          aria-hidden="true"
+        >
+          <div className="ab-left ab-left--mobile">
+            <div className="ab-pill">
+              <span className="ab-pill-dot" />
+              <span>About Me</span>
+            </div>
+            <h2 className="ab-heading">
+              Hi, I&rsquo;m
+              <br />
+              <span className="ab-heading-silver">Kavisheak</span>
+            </h2>
+            <p className="ab-role">Undergraduate in Computer Science</p>
+            <div className="ab-role-line" />
+            <p className="ab-bio">
+              I&rsquo;m a Computer Science undergraduate at Uva Wellassa
+              University, passionate about software development, problem-solving
+              and exploring emerging technologies. I enjoy transforming ideas
+              into practical digital solutions through creativity and continuous
+              learning.
+            </p>
+            <div className="ab-traits">
+              {TRAITS.map((trait) => (
+                <div key={trait.id} className="ab-trait-card">
+                  <span className="ab-trait-icon" aria-hidden="true">
+                    {trait.icon}
+                  </span>
+                  <span className="ab-trait-label">
+                    {trait.line1}
+                    <br />
+                    {trait.line2}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="ab-container">
         <div className="ab-layout">
           {/* LEFT COLUMN: About Me Intro & Traits */}
           <div ref={leftColRef} className="ab-left">
-            <div className="ab-pill ab-left-anim">
+            <div className="ab-pill ab-left-anim ab-m-split-left">
               <span className="ab-pill-dot" />
               <span>About Me</span>
             </div>
 
-            <h2 className="ab-heading ab-left-anim">
+            <h2 className="ab-heading ab-left-anim ab-m-split-right">
               Hi, I&rsquo;m
               <br />
               <span className="ab-heading-silver">Kavisheak</span>
             </h2>
 
-            <p className="ab-role ab-left-anim">
+            <p className="ab-role ab-left-anim ab-m-split-left">
               Undergraduate in Computer Science
             </p>
-            <div className="ab-role-line ab-left-anim" />
+            <div className="ab-role-line ab-left-anim ab-m-split-left" />
 
-            <p className="ab-bio ab-left-anim">
+            <p className="ab-bio ab-left-anim ab-m-split-right">
               I&rsquo;m a Computer Science undergraduate at Uva Wellassa
               University, passionate about software development, problem-solving
               and exploring emerging technologies. I enjoy transforming ideas
@@ -419,8 +516,13 @@ function AboutSection() {
             </p>
 
             <div className="ab-traits ab-left-anim">
-              {TRAITS.map((trait) => (
-                <div key={trait.id} className="ab-trait-card">
+              {TRAITS.map((trait, idx) => (
+                <div
+                  key={trait.id}
+                  className={`ab-trait-card ${
+                    idx % 2 === 0 ? 'ab-m-split-left' : 'ab-m-split-right'
+                  }`}
+                >
                   <span className="ab-trait-icon" aria-hidden="true">
                     {trait.icon}
                   </span>

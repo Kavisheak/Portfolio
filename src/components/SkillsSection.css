@@ -367,6 +367,10 @@
     width: 185px;
     height: 185px;
   }
+
+  .ed-skills-rule {
+    display: none;
+  }
 }
 
 @media (max-width: 540px) {
